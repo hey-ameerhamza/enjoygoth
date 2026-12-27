@@ -1,0 +1,13 @@
+<body style="margin:0;background:#000"><canvas id=c style="width:100vw;height:100vh;display:block"></canvas><script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as T from 'three';import * as g from '/js/gfx.js';import {makeChar,loadAnims} from '/js/chars.js';
+const base=document.createElement('base');base.href='/';document.head.append(base);
+const {G,scene,camera}=g;G.view=document.getElementById('c');const P=new URLSearchParams(location.search);
+g.initGfx(G.view,P.get('q')||'high');g.setTime(+(P.get('h')||14));await loadAnims();
+const gr=new T.Mesh(new T.CircleGeometry(30,40).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:0x9ac07a}));gr.receiveShadow=true;scene.add(gr);
+const L=eval(P.get('l'));const cs=[];let i=0;for(const [look,anim,emo,expr] of L){const c=await makeChar(look);c.root.position.x=(i++-(L.length-1)/2)*(+(P.get('s')||.8));c.play(anim||'idle');if(emo)c.emote(emo,99);if(expr)c.setExpr(expr);c.look=camera.position;scene.add(c.root);cs.push(c)}
+camera.position.set(...(P.get('c')||'0,1.3,3.4').split(',').map(Number));camera.lookAt(...(P.get('t')||'0,.95,0').split(',').map(Number));camera.fov=+(P.get('f')||40);camera.updateProjectionMatrix();
+const sun=g.sun;sun.position.copy(G.sunDir).multiplyScalar(60);
+for(let k=0;k<+(P.get('n')||45);k++){G.t+=.04;for(const c of cs)c.update(.04,camera.position)}
+G.focusK=0;g.renderer.shadowMap.needsUpdate=true;g.renderFrame();document.title='done';window.cs=cs;
+</script>

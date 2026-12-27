@@ -1,0 +1,6 @@
+node_modules/
+.env*
+# intermediate models; tools/pack.py turns them into the .json files the game loads
+assets/*.glb
+# source VRM downloads
+tools/vrm

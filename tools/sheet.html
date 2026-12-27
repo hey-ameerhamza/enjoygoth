@@ -1,0 +1,10 @@
+<body style="margin:0"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","@pixiv/three-vrm":"/node_modules/@pixiv/three-vrm/lib/three-vrm.module.js"}}</script>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {VRMLoaderPlugin,VRMUtils} from '@pixiv/three-vrm';
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1500,620);document.body.append(r.domElement);
+const s=new T.Scene();s.background=new T.Color(0x9fb8d0);s.add(new T.AmbientLight(0xffffff,1.6));const d=new T.DirectionalLight(0xffffff,2);d.position.set(1,2,3);s.add(d);
+const names=location.hash.slice(1).split(',');const l=new GLTFLoader();l.register(p=>new VRMLoaderPlugin(p));
+let i=0;for(const n of names){const g=await l.loadAsync('/tools/vrm/'+n+'.vrm');const v=g.userData.vrm;VRMUtils.rotateVRM0(v);v.scene.position.x=i++*1.0;v.scene.traverse(o=>o.frustumCulled=false);
+v.humanoid.getNormalizedBoneNode('leftUpperArm').rotation.z=-1.2;v.humanoid.getNormalizedBoneNode('rightUpperArm').rotation.z=1.2;v.update(0);s.add(v.scene)}
+const w=names.length;const c=new T.OrthographicCamera(-.5,w-.5,1.85,-.0,.1,20);c.position.z=5;r.setSize(w*280,520);r.render(s,c);document.title='done';
+</script>

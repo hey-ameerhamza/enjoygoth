@@ -1,0 +1,9 @@
+<body style="margin:0;background:#000"><canvas id=c style="width:100vw;height:100vh;display:block"></canvas><script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as T from 'three';import * as g from '/js/gfx.js';import * as w from '/js/world.js';
+const {G,scene,camera}=g;G.view=document.getElementById('c');const P=new URLSearchParams(location.search);
+let t0=performance.now();g.initGfx(G.view,P.get('q')||'high');g.setTime(+(P.get('h')||16));await w.buildWorld();console.log('build ms',performance.now()-t0|0);
+const vs=P.get('v').split('/');const main=document.getElementById('c');document.body.style.background='#000';const imgs=[];
+for(const v of vs){const a=v.split(',').map(Number);if(a[6]!==undefined)g.setTime(a[6]);camera.position.set(a[0],a[1],a[2]);camera.lookAt(a[3],a[4],a[5]);camera.updateMatrixWorld();G.t+=3;G.u.uTime.value=G.t;const sn=g.sun;const f=new T.Vector3(a[3],a[4],a[5]).sub(camera.position).setLength(22).add(camera.position);f.y=2;sn.target.position.copy(f);sn.position.copy(f).addScaledVector(G.sunDir,80);w.updateWorld(G.t,.016,camera.position);g.renderer.shadowMap.needsUpdate=true;g.renderer.info.reset();w.reflect();g.renderFrame();console.log('calls',g.renderer.info.render.calls,'tris',g.renderer.info.render.triangles);const c=document.createElement('canvas');c.width=800;c.height=400;c.getContext('2d').drawImage(main,0,0,800,400);imgs.push(c)}
+main.remove();document.body.style.cssText='margin:0;display:grid;grid-template-columns:800px 800px';imgs.forEach(i=>document.body.append(i));document.title='done';
+</script>

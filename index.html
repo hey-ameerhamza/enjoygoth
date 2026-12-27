@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hoshimi Bay</title>
+<meta name="claude:search" content="Hoshimi Bay is a playable 3D anime open-world social simulation game in the browser. The player customises a character, explores a seaside town with a touch joystick, talks to neighbours, builds friendships and optional romance, dances, fishes and rides a Ferris wheel. Cel-shaded cherry blossom park, plaza, beach and lighthouse with day and night. Similar to a life sim or dating sim, WebGL, Three.js, mobile landscape.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#2b3157">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/ui.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body><div id="app"><canvas id="cv"></canvas><div id="touch"></div><div id="fadeEl"></div><div id="bars"><i></i><i></i></div><div id="fxl"></div>
+<div id="hud" hidden>
+ <div id="stat"><b id="clock">4:24 pm</b><span id="day">Day 1</span><span id="coins"></span></div>
+ <button id="quest"><b></b><span></span></button>
+ <div id="mini"><canvas id="mm" width="180" height="180"></canvas><span id="zone"></span></div>
+ <button id="bMenu" class="rb" aria-label="Menu"></button><button id="bPhoto" class="rb" aria-label="Photo mode"></button><button id="bEmote" class="rb" aria-label="Emotes"></button>
+ <div id="joy"><i></i></div>
+ <button id="bAct" class="ab big" hidden></button><button id="bRun" class="ab" aria-label="Run"></button><button id="bJump" class="ab" aria-label="Jump"></button>
+ <div id="tags"></div>
+</div>
+<div id="emotes" class="pop" hidden></div><div id="toast"></div><div id="dlg" hidden><div id="who"><b></b><span id="rel"></span></div><p id="line"></p><i id="more"></i></div><div id="choices" hidden></div>
+<div id="panel" hidden></div><div id="mg" hidden></div><div id="pic" hidden></div>
+<div id="boot"><div class="sun"></div><svg viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 120Q90 60 170 100T330 80T520 104T660 60T800 100V200H0Z" fill="#6a5f9b"/><path d="M0 150Q120 110 240 140T470 130T690 142T800 124V200H0Z" fill="#454a80"/><path d="M0 172H800V200H0Z" fill="#2b3157"/><path d="M640 172V108l6-10 6 10v64Z" fill="#2b3157"/><path d="M641 104h10v-6h-10z" fill="#ffe6a0"/></svg>
+ <div class="mid"><h1>Hoshimi Bay</h1><p id="bootT">Opening the shutters</p><div class="bar"><i id="bootB"></i></div></div></div>
+<div id="title" hidden><h1>Hoshimi Bay</h1><p>A seaside town, a new start, and people worth knowing.</p><div><button id="tGo" class="cta"></button><button id="tNew" class="ghost" hidden>New game</button></div><small>Best in landscape. Headphones recommended.</small></div>
+</div><script type="module" src="js/game.js"></script></body></html>
